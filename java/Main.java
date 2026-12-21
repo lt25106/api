@@ -26,9 +26,9 @@ public class Main {
 
     Path templatepath = Paths.get("../template.html");
     String template = Files.readString(templatepath)
-      .replace("__CODE__", response.body())
       .replace("__LANGNAME__", "Java")
       .replace("__CLASSNAME__", "java");
+      .replace("__CODE__", response.body())
 
     HttpServer server = HttpServer.create(
       new InetSocketAddress(8080),

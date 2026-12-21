@@ -1,11 +1,13 @@
 import express from 'express'
 import fs from 'fs'
 const app = express()
-let template = fs.readFileSync('../template.html', 'utf-8')
 const code = await fetch("https://cdn.jsdelivr.net/gh/lt25106/api@main/js/index.js")
-template = template.replaceAll("__CODE__", await code.text())
-template = template.replaceAll("__LANGNAME__", "JavaScript")
-template = template.replaceAll("__CLASSNAME__", "js")
+
+const template = fs.readFileSync('../template.html', 'utf-8')
+  .replaceAll("__LANGNAME__", "JavaScript")
+  .replaceAll("__CLASSNAME__", "js")
+  .replaceAll("__CODE__", await code.text())
+
 app.get("/", (req, res) => {
   res.send(template)
 })

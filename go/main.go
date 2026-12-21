@@ -12,11 +12,11 @@ func main() {
 	code, _ := io.ReadAll(resp.Body)
 	template, _ := os.ReadFile("../template.html")
 	templates := string(template)
-	templates = strings.ReplaceAll(templates, "__CODE__", string(code))
 	templates = strings.ReplaceAll(templates, "__LANGNAME__", "Go")
 	templates = strings.ReplaceAll(templates, "__CLASSNAME__", "go")
+	templates = strings.ReplaceAll(templates, "__CODE__", string(code))
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(templates))
 	})
-	http.ListenAndServe(":3000", nil)
+	http.ListenAndServe(":6060", nil)
 }
