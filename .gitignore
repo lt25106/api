@@ -8,3 +8,5 @@ obj
 appsettings.Development.json
 api.sln
 rust/target
+supervisord.log
+supervisord.pid
