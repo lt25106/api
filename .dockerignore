@@ -3,3 +3,5 @@
 **/.gitignore
 js/node_modules
 py/__pycache__
+.idea/
+*.iml

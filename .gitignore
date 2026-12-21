@@ -10,3 +10,5 @@ api.sln
 rust/target
 supervisord.log
 supervisord.pid
+.idea/
+*.iml
