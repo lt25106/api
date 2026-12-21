@@ -1,23 +1,23 @@
 // WORK IN PROGRESS
 
 #[macro_use] extern crate rocket;
-use rocket::respose::content::RawHtml;
+use rocket::response::content::RawHtml;
+use std::sync::OnceLock;
+
+static HTML: OnceLock<String> = OnceLock::new();
 
 #[get("/")]
 fn index() -> RawHtml<&'static str> {
-  RawHtml(r#"
-    <!DOCTYPE html>
-    <html>
-    <head><title>Hello</title></head>
-    <body>
-      <h1>Hello, world!</h1>
-    </body>
-    </html>
-  "#)
+  let html = HTML.get_or_init(|| {
+    include_str!("../../template.html")
+      .replace("__LANGNAME__", "Rust")
+      .replace("{{message}}", "Hello")
+  });
+
+  RawHtml(html.as_str())
 }
 
 #[launch]
 fn rocket() -> _ {
-  rocket::build()
-  .mount("/", routes![index])
+  rocket::build().mount("/", routes![index])
 }
